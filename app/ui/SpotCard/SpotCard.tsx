@@ -14,7 +14,7 @@ const SpotCard = ({ spot }: SpotCardProps) => {
             <div className={styles.card__media}>
                 <Image
                     src={spot.image}
-                    alt={spot.name}
+                    alt={spot.imageAlt}
                     fill
                     className={styles.card__image}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

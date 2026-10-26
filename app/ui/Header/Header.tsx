@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import AppNav from "../AppNav/AppNav";
+import BurgerMenu from "../BurgerMenu/BurgerMenu";
 import styles from "./Header.module.css";
 import logo from "../../../public/logo.svg";
 import sun from "../../../public/sun.svg";
@@ -19,7 +19,7 @@ const Header = () => {
                     height={30}
                 />
             </Link>
-            <AppNav />
+            <BurgerMenu />
             <div className={styles.header__buttons}>
                 <Image
                     src={sun}

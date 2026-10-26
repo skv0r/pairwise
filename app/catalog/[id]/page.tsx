@@ -41,7 +41,7 @@ const SpotPage = async ({
                 <div className={styles.spot__media}>
                     <Image
                         src={spot.image}
-                        alt={spot.name}
+                        alt={spot.imageAlt}
                         fill
                         priority
                         className={styles.spot__image}

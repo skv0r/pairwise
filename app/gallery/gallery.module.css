@@ -1,0 +1,18 @@
+.gallery {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.gallery__title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.gallery__lead {
+    margin-top: 0.75rem;
+
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+}

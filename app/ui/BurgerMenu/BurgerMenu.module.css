@@ -1,0 +1,117 @@
+.menu__open {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+
+    font-size: 1.375rem;
+    line-height: 1;
+    color: var(--color-text);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.menu__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    background-color: rgb(17 17 17 / 55%);
+}
+
+.menu__panel {
+    width: min(26rem, 100%);
+    min-height: 100%;
+    margin-left: auto;
+    padding: 1.5rem;
+
+    background-color: var(--color-surface);
+    box-shadow: -20px 0 50px rgb(0 0 0 / 0.25);
+}
+
+.menu__header,
+.menu__auth {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.menu__brand {
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+.menu__close {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    font-size: 1.75rem;
+    line-height: 1;
+
+    background-color: var(--color-bg);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.menu__list {
+    display: grid;
+    gap: 0.625rem;
+
+    margin: 2rem 0;
+    padding: 0;
+}
+
+.menu__link {
+    display: block;
+    padding: 0.75rem;
+
+    font-size: 1.125rem;
+    color: var(--color-text);
+    text-decoration: none;
+
+    border-radius: 0.625rem;
+}
+
+.menu__link_current {
+    font-weight: 700;
+
+    background-color: var(--color-bg);
+}
+
+.menu__auth {
+    padding-top: 1.25rem;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.menu__user {
+    font-size: 1rem;
+}
+
+.menu__login,
+.menu__logout {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.menu__open:focus-visible,
+.menu__close:focus-visible,
+.menu__link:focus-visible,
+.menu__login:focus-visible,
+.menu__logout:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
