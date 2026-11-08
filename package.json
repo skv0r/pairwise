@@ -10,9 +10,15 @@
     "lint:css": "stylelint \"app/**/*.css\"",
     "lint:css:fix": "stylelint \"app/**/*.css\" --fix",
     "lint:tsx": "eslint \"app/**/*.{ts,tsx}\"",
-    "lint:tsx:fix": "eslint \"app/**/*.{ts,tsx}\" --fix"
+    "lint:tsx:fix": "eslint \"app/**/*.{ts,tsx}\" --fix",
+    "prisma:format": "prisma format",
+    "prisma:validate": "prisma validate",
+    "prisma:generate": "prisma generate",
+    "db:check": "tsx scripts/check-prisma.ts"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.2",
+    "dotenv": "^18.0.9",
     "next": "16.3.4",
     "react": "19.2.8",
     "react-dom": "19.2.8"
@@ -25,9 +31,18 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
+    "prisma": "^6.19.2",
     "stylelint": "^16.26.1",
     "stylelint-order": "^6.0.4",
     "stylelint-selector-bem-pattern": "^4.0.1",
+    "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "prisma@6.19.2": true,
+    "@prisma/client@6.19.2": true,
+    "@prisma/engines@6.19.2": true,
+    "esbuild@0.28.2": true,
+    "unrs-resolver@1.12.2": true
   }
 }
