@@ -1,16 +1,52 @@
-// Генерирует Prisma Client для установленной версии Prisma ORM 6.19.2.
+// Генерирует Prisma Client для серверного TypeScript-кода.
 generator client {
   provider = "prisma-client-js"
 }
 
-// Читает локальное подключение PostgreSQL из DATABASE_URL.
+// Подключает PostgreSQL через локальную переменную DATABASE_URL.
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-// Временная модель позволяет проверить генерацию клиента.
-// В ЛР6 она удаляется до создания первой миграции.
-model SetupCheck {
-  id Int @id
+// Хранит зарегистрированного пользователя и его безопасные метаданные.
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @db.VarChar(80)
+  email        String   @unique @db.VarChar(254)
+  passwordHash String   @db.VarChar(255)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+
+  favorites FavoritePlace[]
+}
+
+// Хранит коворкинг-зону PairWise, которую показывают галерея и карта.
+model StudyPlace {
+  id        String   @id @default(uuid()) @db.Uuid
+  slug      String   @unique @db.VarChar(80)
+  title     String   @db.VarChar(160)
+  summary   String   @db.Text
+  address   String   @db.VarChar(240)
+  image     String   @db.VarChar(240)
+  imageAlt  String   @db.VarChar(240)
+  latitude  Decimal  @db.Decimal(9, 6)
+  longitude Decimal  @db.Decimal(9, 6)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  favorites FavoritePlace[]
+}
+
+// Явная связь многие-ко-многим между пользователем и площадкой.
+model FavoritePlace {
+  userId    String   @db.Uuid
+  placeId   String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  place StudyPlace @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, placeId])
+  @@index([placeId])
 }
