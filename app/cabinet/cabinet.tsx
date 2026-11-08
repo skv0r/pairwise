@@ -1,11 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useDemoAuth } from "../providers/useDemoAuth";
+import { useAuth } from "../providers/AuthProvider";
 import styles from "./cabinet.module.css";
 
 const CabinetView = () => {
-    const { user, logout } = useDemoAuth();
+    const { user, status, logout } = useAuth();
+
+    if (status === "loading") {
+        return (
+            <main className={`${styles.cabinet} container`}>
+                <h1 className={styles.cabinet__title}>Личный кабинет</h1>
+                <p className={styles.cabinet__text}>Загрузка…</p>
+            </main>
+        );
+    }
 
     if (!user) {
         return (

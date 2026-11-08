@@ -8,7 +8,7 @@ import {
     useState,
     type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { useDemoAuth } from "../../providers/useDemoAuth";
+import { useAuth } from "../../providers/AuthProvider";
 import styles from "./BurgerMenu.module.css";
 
 const links = [
@@ -35,7 +35,7 @@ function isActive(pathname: string, href: string) {
 
 const BurgerMenu = () => {
     const pathname = usePathname();
-    const { user, logout } = useDemoAuth();
+    const { user, logout } = useAuth();
     const [open, setOpen] = useState(false);
     const openButtonRef = useRef<HTMLButtonElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);

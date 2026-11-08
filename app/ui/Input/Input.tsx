@@ -26,11 +26,13 @@ const Input: React.FC<InputFieldsProps> = ({
     maxWidth = "18.75rem",
     placeholder,
     className,
+    id,
     ...props
 }) => {
     const d = defaults[variant];
     const resolvedLabel = label ?? d.label;
     const resolvedPlaceholder = placeholder ?? d.placeholder;
+    const inputId = id ?? variant;
     const hint = d.hint;
     const groupClass = className
         ? `${styles.input__group} ${className}`
@@ -46,7 +48,7 @@ const Input: React.FC<InputFieldsProps> = ({
                     <input
                         className={styles.input_checkbox}
                         type="checkbox"
-                        id={variant}
+                        id={inputId}
                         {...props}
                     />
                     {resolvedLabel && (
@@ -69,7 +71,7 @@ const Input: React.FC<InputFieldsProps> = ({
             {resolvedLabel && (
                 <label
                     className={styles.label}
-                    htmlFor={variant}
+                    htmlFor={inputId}
                 >{resolvedLabel}
                 </label>
             )}
@@ -77,7 +79,7 @@ const Input: React.FC<InputFieldsProps> = ({
                 <input
                     className={inputClass}
                     type={d.type}
-                    id={variant}
+                    id={inputId}
                     placeholder={resolvedPlaceholder}
                     {...props}
                 />

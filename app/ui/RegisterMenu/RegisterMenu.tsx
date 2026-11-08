@@ -3,32 +3,51 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEventHandler } from "react";
-import { useDemoAuth } from "../../providers/useDemoAuth";
+import { useAuth } from "../../providers/AuthProvider";
 import Button from "../Button/Button";
 import Input from "../Input/Input";
 import styles from "./RegisterMenu.module.css";
 
 const RegisterMenu = () => {
     const router = useRouter();
-    const { register } = useDemoAuth();
+    const { register } = useAuth();
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [passwordRepeat, setPasswordRepeat] = useState("");
     const [passwordError, setPasswordError] = useState("");
+    const [pending, setPending] = useState(false);
 
-    const handleSubmit: SubmitEventHandler<HTMLFormElement> = (event) => {
+    const handleSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
         event.preventDefault();
+        if (pending) {
+            return;
+        }
+
         setPasswordError("");
+        setPending(true);
 
         if (password !== passwordRepeat) {
             setPasswordError("Пароли не совпадают");
+            setPending(false);
             return;
         }
 
         const name = `${firstName.trim()} ${lastName.trim()}`.trim();
-        register(name, email.trim());
+        const message = await register({
+            name,
+            email: email.trim(),
+            password,
+            confirmPassword: passwordRepeat,
+        });
+
+        if (message) {
+            setPasswordError(message);
+            setPending(false);
+            return;
+        }
+
         router.push("/cabinet");
     };
 
@@ -117,7 +136,12 @@ const RegisterMenu = () => {
                     />
                 </div>
                 <div className={styles.register__submit}>
-                    <Button type="submit">Зарегистрироваться</Button>
+                    <Button
+                        type="submit"
+                        disabled={pending}
+                    >
+                        Зарегистрироваться
+                    </Button>
                 </div>
                 <Link
                     href="/auth/login"

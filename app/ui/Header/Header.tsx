@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import AccountLink from "./AccountLink";
 import BurgerMenu from "../BurgerMenu/BurgerMenu";
 import styles from "./Header.module.css";
 import logo from "../../../public/logo.svg";
@@ -28,12 +29,7 @@ const Header = () => {
                     width={20}
                     height={20}
                 />
-                <Link
-                    href="/auth/login"
-                    className={styles.header__button}
-                >
-                    Вход
-                </Link>
+                <AccountLink />
             </div>
         </header>
     );

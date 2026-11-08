@@ -3,7 +3,7 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import Header from "./ui/Header/Header";
 import ScrollToTop from "./ui/ScrollToTop/ScrollToTop";
-import DemoAuthProvider from "./providers/DemoProvider";
+import AuthProvider from "./providers/AuthProvider";
 
 const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
@@ -23,11 +23,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           className={manrope.variable}
       >
           <body className={manrope.className}>
-              <DemoAuthProvider>
+              <AuthProvider>
                   <ScrollToTop />
                   <Header />
                   {children}
-              </DemoAuthProvider>
+              </AuthProvider>
           </body>
       </html>
   );

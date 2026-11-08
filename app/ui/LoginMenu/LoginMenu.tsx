@@ -3,19 +3,35 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEventHandler } from "react";
-import { useDemoAuth } from "../../providers/useDemoAuth";
+import { useAuth } from "../../providers/AuthProvider";
 import Button from "../Button/Button";
 import Input from "../Input/Input";
 import styles from "./LoginMenu.module.css";
 
 const LoginMenu = () => {
     const router = useRouter();
-    const { login } = useDemoAuth();
+    const { login } = useAuth();
     const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [pending, setPending] = useState(false);
 
-    const handleSubmit: SubmitEventHandler<HTMLFormElement> = (event) => {
+    const handleSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
         event.preventDefault();
-        login(email.trim());
+        if (pending) {
+            return;
+        }
+
+        setError("");
+        setPending(true);
+        const message = await login(email.trim(), password);
+
+        if (message) {
+            setError(message);
+            setPending(false);
+            return;
+        }
+
         router.push("/cabinet");
     };
 
@@ -43,8 +59,18 @@ const LoginMenu = () => {
                         variant="password"
                         className={styles.login__item}
                         label="Пароль"
+                        value={password}
+                        onChange={(event) => setPassword(event.target.value)}
                         required
                     />
+                    {error ? (
+                        <p
+                            className={styles.login__error}
+                            role="alert"
+                        >
+                            {error}
+                        </p>
+                    ) : null}
                     <Input
                         id="login-remember"
                         name="remember"
@@ -54,7 +80,12 @@ const LoginMenu = () => {
                     />
                 </div>
                 <div className={styles.login__submit}>
-                    <Button type="submit">Войти в аккаунт</Button>
+                    <Button
+                        type="submit"
+                        disabled={pending}
+                    >
+                        Войти в аккаунт
+                    </Button>
                 </div>
                 <Link
                     href="/auth/register"

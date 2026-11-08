@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import type { SpotType } from "../../data/spots";
-import { useDemoAuth } from "../../providers/useDemoAuth";
+import type { GallerySpot } from "../../lib/place";
+import { useAuth } from "../../providers/AuthProvider";
 import styles from "./PhotoModal.module.css";
 
 type PhotoModalProps = Readonly<{
-    spot: SpotType;
+    spot: GallerySpot;
     isFavorite: boolean;
+    isPending: boolean;
     onToggleFavorite: () => void;
     onClose: () => void;
     returnFocusTo: HTMLElement | null;
@@ -28,11 +29,12 @@ const focusableSelector = [
 const PhotoModal = ({
     spot,
     isFavorite,
+    isPending,
     onToggleFavorite,
     onClose,
     returnFocusTo,
 }: PhotoModalProps) => {
-    const { user } = useDemoAuth();
+    const { user } = useAuth();
     const dialogRef = useRef<HTMLDivElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -131,6 +133,7 @@ const PhotoModal = ({
                     <button
                         className={styles.modal__action}
                         type="button"
+                        disabled={isPending}
                         onClick={onToggleFavorite}
                     >
                         {isFavorite ? "Убрать из избранного" : "Добавить в избранное"}

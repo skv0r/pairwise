@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { SpotType } from "../../data/spots";
+import type { GallerySpot } from "../../lib/place";
 import styles from "./PhotoMap.module.css";
 
 type Coordinates = [number, number];
@@ -89,8 +89,8 @@ function loadMaps(apiKey: string): Promise<YandexMapsApi> {
 }
 
 type PhotoMapProps = Readonly<{
-    spots: SpotType[];
-    onSelect: (spot: SpotType) => void;
+    spots: GallerySpot[];
+    onSelect: (spot: GallerySpot) => void;
 }>;
 
 const PhotoMap = ({ spots, onSelect }: PhotoMapProps) => {
