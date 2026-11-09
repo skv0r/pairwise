@@ -1,0 +1,8 @@
+     table_name     
+--------------------
+ FavoritePlace
+ StudyPlace
+ User
+ _prisma_migrations
+(4 ������)
+

@@ -1,0 +1,1 @@
+Prisma connected: { database: 'study_space', role: 'study_app', port: 5432 }

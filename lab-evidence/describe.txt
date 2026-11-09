@@ -1,0 +1,50 @@
+                                 ������� "public.User"
+      �����      |              ��              | ������� ���������� | ������������ NULL |   �� ����\u1E0B\xFE   
+--------------+-----------------------------+----------+----------+-------------------
+ id           | uuid                        |          | not null | 
+ name         | character varying(80)       |          | not null | 
+ email        | character varying(254)      |          | not null | 
+ passwordHash | character varying(255)      |          | not null | 
+ createdAt    | timestamp(3) with time zone |          | not null | CURRENT_TIMESTAMP
+ updatedAt    | timestamp(3) with time zone |          | not null | 
+�������:
+    "User_pkey" PRIMARY KEY, btree (id)
+    "User_email_key" UNIQUE, btree (email)
+������ �����:
+    TABLE ""FavoritePlace"" CONSTRAINT "FavoritePlace_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"(id) ON UPDATE CASCADE ON DELETE CASCADE
+
+
+                             ������� "public.StudyPlace"
+    �����     |              ��              | ������� ���������� | ������������ NULL |   �� ����\u1E0B\xFE   
+-----------+-----------------------------+----------+----------+-------------------
+ id        | uuid                        |          | not null | 
+ slug      | character varying(80)       |          | not null | 
+ title     | character varying(160)      |          | not null | 
+ summary   | text                        |          | not null | 
+ address   | character varying(240)      |          | not null | 
+ image     | character varying(240)      |          | not null | 
+ imageAlt  | character varying(240)      |          | not null | 
+ latitude  | numeric(9,6)                |          | not null | 
+ longitude | numeric(9,6)                |          | not null | 
+ createdAt | timestamp(3) with time zone |          | not null | CURRENT_TIMESTAMP
+ updatedAt | timestamp(3) with time zone |          | not null | 
+�������:
+    "StudyPlace_pkey" PRIMARY KEY, btree (id)
+    "StudyPlace_slug_key" UNIQUE, btree (slug)
+������ �����:
+    TABLE ""FavoritePlace"" CONSTRAINT "FavoritePlace_placeId_fkey" FOREIGN KEY ("placeId") REFERENCES "StudyPlace"(id) ON UPDATE CASCADE ON DELETE CASCADE
+
+
+                           ������� "public.FavoritePlace"
+    �����     |              ��              | ������� ���������� | ������������ NULL |   �� ����\u1E0B\xFE   
+-----------+-----------------------------+----------+----------+-------------------
+ userId    | uuid                        |          | not null | 
+ placeId   | uuid                        |          | not null | 
+ createdAt | timestamp(3) with time zone |          | not null | CURRENT_TIMESTAMP
+�������:
+    "FavoritePlace_pkey" PRIMARY KEY, btree ("userId", "placeId")
+    "FavoritePlace_placeId_idx" btree ("placeId")
+����������� �������� �����:
+    "FavoritePlace_placeId_fkey" FOREIGN KEY ("placeId") REFERENCES "StudyPlace"(id) ON UPDATE CASCADE ON DELETE CASCADE
+    "FavoritePlace_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"(id) ON UPDATE CASCADE ON DELETE CASCADE
+

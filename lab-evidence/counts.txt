@@ -1,0 +1,7 @@
+  table_name   | count 
+---------------+-------
+ User          |     1
+ StudyPlace    |     6
+ FavoritePlace |     1
+(3 ������)
+

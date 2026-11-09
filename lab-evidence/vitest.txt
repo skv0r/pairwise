@@ -1,0 +1,14 @@
+
+> pairwise@0.1.0 test:unit
+> vitest run
+
+
+ RUN  v3.2.4 C:/Users/skvor/OneDrive/Desktop/GitHub/pairwise
+
+ ✓ tests/unit/validation.test.ts (4 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  00:12:58
+   Duration  353ms (transform 29ms, setup 0ms, collect 31ms, tests 3ms, environment 0ms, prepare 105ms)
+

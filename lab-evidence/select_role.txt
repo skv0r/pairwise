@@ -1,0 +1,5 @@
+ current_database | current_user | inet_server_port 
+------------------+--------------+------------------
+ study_space      | study_app    |             5432
+(1 ������)
+

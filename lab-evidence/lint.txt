@@ -1,0 +1,5 @@
+
+> pairwise@0.1.0 lint
+> eslint
+
+[@stylistic/eslint-plugin]: You are using deprecated rule("jsx-indent"), please use "indent" instead.
